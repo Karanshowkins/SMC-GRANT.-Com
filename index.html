@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMC - Survival Management Company</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    height: 100vh;
+    background: 
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 50px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff7a00;
+}
+
+.menu-toggle {
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+.btn {
+    padding: 15px 35px;
+    border: 2px solid #ff7a00;
+    color: #ff7a00;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #ff7a00;
+    color: white;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about {
+    background-color: #ffffff;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.about-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.about-intro,
+.about-text {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.about h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.about-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 6px;
+    margin: 10px auto;
+    display: block;
+}
+
+.about h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.apply-link {
+    font-size: 14px;
+    color: #000;
+    text-decoration: underline;
+}
+
+/* =========================
+   OUR SERVICES SECTION
+========================= */
+
+.services {
+    background-color: #2b2b2b;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.services-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.services h2 {
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.service-box {
+    margin-bottom: 50px;
+}
+
+.service-box h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.service-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ddd;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* =========================
+   TESTIMONIES SECTION
+========================= */
+
+.testimonials {
+    background-color: #ffffff;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.testimonials-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.testimonials h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.testimonials-intro {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+.testimonial-box {
+    margin-bottom: 50px;
+}
+
+.testimonial-box img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.testimonial-box p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: auto;
+    margin-bottom: 10px;
+}
+
+.testimonial-box h4 {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact {
+    background-color: #1e1e1e;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.contact-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.contact h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.contact h3 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.contact p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.contact-email {
+    color: #ff7a00;
+}
+
+.contact-links {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-links a {
+    color: #ff7a00;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer {
+    background-color: #111;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .navbar {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="navbar">
+        <div class="logo">SMC.</div>
+        <div class="menu-toggle">&#9776;</div>
+    </div>
+
+    <div class="hero-content">
+        <h1>THE<br>Survival<br>Management<br>Company</h1>
+        <p>Offers financial resources and guidance for a brighter future.</p>
+        <a href="apply.html" class="btn">Apply Now</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+    <div class="about-container">
+        <h2>About Us</h2>
+        <p class="about-intro">
+            Get ready to jingle all the way to a stress-free financial future! 
+            We're spreading holiday cheer with exclusive gifts of up to $30,000.
+        </p>
+
+        <h3>Unwrap Financial Freedom</h3>
+
+        <p class="about-text">
+            This Year, we're giving away from $1,500 to $30,000 
+            depending on your credit score or limit. 
+            Start your journey towards financial freedom today!
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80" class="about-image">
+
+        <h4>In Search of a Job or Financial Help?</h4>
+        <p>For job application reach out to our HR team via <a href=""></a> </p> 
+       
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+    <div class="services-container">
+        <h2>Our Services</h2>
+
+        <div class="service-box">
+            <h3>FINANCIAL ASSISTANCE</h3>
+            <p>Imagine having up to $25,000 to boost your finances...</p>
+        </div>
+
+        <div class="service-box">
+            <h3>GRANT</h3>
+            <p>Claim your Christmas gift now and take the first step towards financial freedom!</p>
+        </div>
+
+        <div class="service-box">
+            <h3>JOB PLACEMENT</h3>
+            <p>Our job placement program connects job seekers with employment opportunities.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIES -->
+<section class="testimonials">
+    <div class="testimonials-container">
+        <h2>Testimonies</h2>
+        <p class="testimonials-intro">
+            SMC's cash app credit funds were a lifesaver.
+        </p>
+
+        <div class="testimonial-box">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <p>The financial assistance I received from SMC has truly transformed my life.</p>
+            <h4>Rachel R. Purner</h4>
+        </div>
+
+        <div class="testimonial-box">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+            <p>Thanks to the job placement program, I found a stable job.</p>
+            <h4>John D. Williams</h4>
+        </div>
+
+        <div class="testimonial-box">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg">
+            <p>The grant I received gave me the boost I needed.</p>
+            <h4>Emily R. Thomas</h4>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+    <div class="contact-container">
+        <h2>Contact Us</h2>
+
+        <h3>Where to Find Us</h3>
+        <p>
+            Allen Road<br>
+            Allen, OK<br>
+            USA
+        </p>
+
+        <h3>Email Us</h3>
+        <p class="contact-email">
+            survivalmangementc@gmail.com<br>
+          
+        </p>
+
+        <h3>Other Links</h3>
+        <div class="contact-links">
+            <a href="https://www.facebook.com/share/1928Fug3nn/?mibextid=wwXIfr">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="https://wa.me/message/VYPNPOCFYJIQB1">WhatsApp</a>
+            <a href="#">Text Us</a>
+            <a href="survivalmanagementc@gmail.com">Mail</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2024 Survival MC. All rights reserved.</p>
+</footer>
+
+<script>
+document.querySelector('.menu-toggle').addEventListener('click', function() {
+    alert("Menu clicked!");
+});
+/* ========================= */
+/* 🔥 PROFESSIONAL ANIMATIONS */
+/* ========================= */
+
+/* Fade in everything smoothly */
+.hero,
+.about,
+.services,
+.testimonials,
+.contact {
+    opacity: 0;
+    transform: translateY(60px);
+    animation: fadeUp 1s ease forwards;
+}
+
+/* Delay animations so they load nicely */
+.about { animation-delay: 0.3s; }
+.services { animation-delay: 0.6s; }
+.testimonials { animation-delay: 0.9s; }
+.contact { animation-delay: 1.2s; }
+
+/* Button animation */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+}
+
+/* Service box animation */
+.service-box {
+    transition: 0.3s ease;
+}
+
+.service-box:hover {
+    transform: translateY(-10px);
+}
+
+/* Testimonial animation */
+.testimonial-box {
+    transition: 0.3s ease;
+}
+
+.testimonial-box:hover {
+    transform: translateY(-10px);
+}
+
+/* Image hover effect */
+.about-image {
+    transition: transform 0.4s ease;
+}
+
+.about-image:hover {
+    transform: scale(1.05);
+}
+
+/* Animation keyframe */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</script>
+
+</body>
+</html>

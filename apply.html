@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply - SMC Grant</title>
+
+<style>
+body {
+    background: #f2f2f2;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.form-container {
+    background: white;
+    max-width: 500px;
+    width: 100%;
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background: #18d26e;
+    color: white;
+}
+
+.submit-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
+}
+
+.verify-btn {
+    background: #ff7a00;
+    color: white;
+}
+
+.back-btn {
+    background: #ccc;
+    color: black;
+    margin-top: 15px;
+}
+
+.verification {
+    display: none;
+    text-align: center;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.complete-btn {
+    background: #18d26e;
+    color: white;
+    flex: 1;
+}
+
+.complete-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
+}
+
+.close-btn {
+    background: #00b35c;
+    color: white;
+    flex: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+<div id="surveyForm">
+<h1>Apply for Survival Management Company Grant</h1>
+<p>Fill out the survey below to be eligible for our $30,000 Grant.</p>
+
+<form id="grantForm">
+<label>1. How did you hear about us?</label>
+<input type="text" required>
+
+<label>2. Why do you need the $30,000 Grant?</label>
+<textarea required></textarea>
+
+<label>3. How will the $30,000 help you achieve your goals?</label>
+<textarea required></textarea>
+
+<label>4. What is your current occupation?</label>
+<input type="text" required>
+
+<label>5. What city and state are you located in?</label>
+<input type="text" required>
+
+<label>6. How old are you?</label>
+<input type="number" required>
+
+<button type="submit" class="submit-btn">Submit Survey</button>
+</form>
+</div>
+
+<div id="verificationScreen" class="verification">
+<h1>Survey Submitted ✅</h1>
+<p>Please complete verification to proceed.</p>
+<button class="verify-btn" onclick="openModal()">Complete Verification</button>
+<button class="back-btn" onclick="goBack()">Back to Survey</button>
+</div>
+
+</div>
+
+<div id="verificationModal" class="modal">
+<div class="modal-content">
+
+<h2>You're eligible for our $30,000 Grant!</h2>
+
+<label>Full Name:</label>
+<input type="text" class="modal-input" required>
+
+<label>Email Address:</label>
+<input type="email" class="modal-input" required>
+
+<label>Phone Number:</label>
+<input type="tel" class="modal-input" required>
+
+<label>Your Message:</label>
+<textarea class="modal-input" required></textarea>
+
+<div class="modal-buttons">
+<button type="button" class="complete-btn" id="completeBtn" onclick="sendEmail()" disabled>
+Complete Application
+</button>
+
+<button type="button" class="close-btn" onclick="closeModal()">Close</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const form = document.getElementById("grantForm");
+const survey = document.getElementById("surveyForm");
+const verification = document.getElementById("verificationScreen");
+const modal = document.getElementById("verificationModal");
+const completeBtn = document.getElementById("completeBtn");
+const modalInputs = document.querySelectorAll(".modal-input");
+
+form.addEventListener("submit", function(e){
+e.preventDefault();
+survey.style.display = "none";
+verification.style.display = "block";
+});
+
+function goBack(){
+verification.style.display = "none";
+survey.style.display = "block";
+}
+
+function openModal(){
+modal.style.display = "flex";
+}
+
+function closeModal(){
+modal.style.display = "none";
+}
+
+// ✅ Enable button only when all modal fields are filled
+modalInputs.forEach(input => {
+input.addEventListener("input", () => {
+
+let allFilled = true;
+
+modalInputs.forEach(field => {
+if(field.value.trim() === ""){
+allFilled = false;
+}
+});
+
+completeBtn.disabled = !allFilled;
+
+});
+});
+
+function sendEmail(){
+
+const surveyInputs = document.querySelectorAll("#grantForm input, #grantForm textarea");
+
+const fullName = modalInputs[0].value;
+const email = modalInputs[1].value;
+const phone = modalInputs[2].value;
+const message = modalInputs[3].value;
+
+const recipient = "survivalmanagementc@gmail.com";
+const subject = "Application for up to $30,000 Grant";
+
+const body =
+`Application for $30,000 Grant
+
+SURVEY ANSWERS:
+
+1. ${surveyInputs[0].value}
+2. ${surveyInputs[1].value}
+3. ${surveyInputs[2].value}
+4. ${surveyInputs[3].value}
+5. ${surveyInputs[4].value}
+6. ${surveyInputs[5].value}
+
+PERSONAL DETAILS:
+
+Name: ${fullName}
+Email: ${email}
+Phone: ${phone}
+Message: ${message}
+
+Sent from SMC Website`;
+
+const mailtoLink =
+`mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+window.location.href = mailtoLink;
+
+alert("Mail app opened ✅ Please press Send.");
+
+closeModal();
+}
+
+</script>
+
+</body>
+</html>
